@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Reproductor Secuencial</title>  
+
+<style>  
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:#111;
+  color:white;
+}
+
+div.caja{  
+  width: 90%;  
+  height: 400px;  
+  margin: 40px auto;  
+}  
+
+div.boton{
+  width: 90%;
+  background: blue;
+  margin: 20px auto;
+  text-align: center;
+  color: white;
+  padding:20px 0;
+  font-weight: bold;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+div.boton:hover{
+  background: darkblue;
+}
+
+#info{
+  text-align:center;
+  margin-top:10px;
+}
+</style>
+
+</head>  
+
+<body>  
+
+<div class="caja">  
+    <div id="player"></div>
+</div>  
+
+<div class="boton" id="playBtn">  
+    ▶ Reproducir Todo  
+</div>  
+
+<div id="info">Video: 0 / 52</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+
+// 🔥 LISTA DE 52 VIDEOS (CAMBIA LOS IDs)
+const VIDEOS = [
+"OfUAWdMzoWQ", // 1
+"uXOTTjWQC4Q", // 2
+"LvXH_XQCgtw", // 3
+"dHsjUEc8jgk", // 4
+"NSuscjCDIFA", // cc 1
+"iHYWmyadf9k", // 5
+"sdc2-cr0Sic", // 6
+"k9ydfMiS1U8", // 7
+"mk473uzV1vo", // 8
+"eqWeCjXEbFg", // cc 2
+"1xYe5GxdXTs", // 9
+"FcSLIpmBxlM", // 10
+"T9kFLv46uY4", // 11
+"dDL7WBhNcxI", // 12
+"4c_iNfsmyZQ", // cc 3
+"XLB33NFTVsY", // 13
+"xpdR_6a55n8", // 14
+"e59aMTcfcBc", // 15
+"1ceHKEkMv78", // 16
+"NvM2Yput5TI", // cc 4
+"BLXMa_TkrAo", // 17
+"DeJkYY0DwIQ", // 18
+"4U6zZGdPZ6Y", // 19
+"LM_yDnTXxmQ", // 20
+"LXTizlJDFPo", // cc 5
+"ZyX8tTLW3Kk", // 21
+"DgQhmAbCI34", // 22
+"xB-TF8sAzzI", // 23
+"hmdAhjqRpDM", // 24
+"IAy7W64w_Us", // cc 6
+"7aMkeJwlgeI", // 25
+"4FadDRyxHPE", // 26
+"u_NCbVXkgV0", // 27
+"GLOUJogLkvw", // 28
+"_k-TNnDAEVM", // cc 7
+"ym6BVEpZCbI", // 29
+"rx1vqRBiTlc", // 30
+"RtEGbJStSgA", // 31
+"M5hRAEog0SM", // 32
+"qfi71MVHpR8", // cc 8
+"HICkGrbu3v0", // 33
+"Bo_9KFudXRk", // 34
+"3YTHsojcgdY", // 35
+"Yx5mZeIkBNQ", // 36
+"nWMQ4RmlUrs", // cc 9
+];
+
+let player;
+let currentIndex = 0;
+let started = false;
+
+// Crear reproductor
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player', {
+    height: '100%',
+    width: '100%',
+    videoId: VIDEOS[0],
+    playerVars: {
+      autoplay: 0,
+      controls: 1
+    },
+    events: {
+      'onStateChange': onPlayerStateChange
+    }
+  });
+}
+
+// Cuando un video termina
+function onPlayerStateChange(event) {
+  if (event.data === YT.PlayerState.ENDED) {
+    currentIndex++;
+    if (currentIndex < VIDEOS.length) {
+      player.loadVideoById(VIDEOS[currentIndex]);
+      actualizarContador();
+    } else {
+      alert("🎉 Lista terminada");
+      currentIndex = 0;
+      actualizarContador();
+    }
+  }
+}
+
+// Botón reproducir
+document.getElementById("playBtn").addEventListener("click", () => {
+  if (!started) {
+    player.playVideo();
+    started = true;
+    actualizarContador();
+  }
+});
+
+// Actualiza contador visual
+function actualizarContador(){
+  document.getElementById("info").innerText =
+    "Video: " + (currentIndex + 1) + " / " + VIDEOS.length;
+}
+
+</script>
+
+</body>  
+</html>
